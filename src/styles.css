@@ -260,7 +260,7 @@ svg text { font-family: var(--font); fill: var(--ink); }
 /* ---------- stage-and-stepper (modelled on the reference site) ---------- */
 :root { --grid-line: #d9cdbd88; --pill-bg: #fbf6ef; }
 :root[data-theme='dark'] { --grid-line: #4a423688; --pill-bg: #f1e8db; }
-.lesson { max-width: 980px; }
+.lesson { max-width: 1260px; padding-top: 14px; }
 .lesson-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .lesson-head h1 { margin: 6px 0 2px; }
 .badges { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -293,7 +293,16 @@ svg text { font-family: var(--font); fill: var(--ink); }
 .track em { display: block; font-style: normal; margin-top: 5px; font-size: 10px; color: var(--muted); line-height: 1.2; overflow: hidden; }
 .track li.cur em { color: var(--ink); font-weight: 800; }
 
-.narr-inline { display: block; margin-top: 14px; }
+.stage-main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: center; gap: 4px 6px; padding: 0 12px 4px 0; }
+.narr-inline { min-width: 0; }
+.narr-inline .narr { padding: 14px 16px; }
+.narr-inline .narr__title { font-size: 20px; margin: 8px 0 6px; }
+.narr-inline .narr__body { font-size: 14.5px; line-height: 1.55; min-height: 0; }
+.narr-inline .narr__body p + p { margin-top: 6px; }
+.narr-inline .keys { display: none; }
+.narr-inline .changed { margin-top: 8px; }
+.narr-inline .narr__nav { flex-wrap: wrap; }
+@media (max-width: 1100px) { .stage-main { grid-template-columns: 1fr; padding: 0 12px 12px; } }
 .narr-wrap > .card { margin-top: 0; }
 .narr-wrap > .card + .card { margin-top: 14px; }
 .narr { display: flex; flex-direction: column; background: var(--card); }
@@ -303,14 +312,14 @@ svg text { font-family: var(--font); fill: var(--ink); }
 .tag--problem { background: var(--rose-soft); color: #8f2a22; } .tag--idea { background: var(--violet); }
 .tag--technique { background: var(--blue-soft); } .tag--solution { background: var(--green); }
 .tag--formula { background: var(--amber-soft); } .tag--exam { background: var(--orange); } .tag--demo { background: var(--mint); }
-.narr__title { font-size: 19px; letter-spacing: -.02em; font-weight: 800; margin: 12px 0 10px; line-height: 1.2; }
-.narr__body { font-size: 12.8px; line-height: 1.65; min-height: 96px; }
+.narr__title { font-size: 22px; letter-spacing: -.02em; font-weight: 800; margin: 12px 0 10px; line-height: 1.2; }
+.narr__body { font-size: 15px; line-height: 1.6; }
 .narr__body p + p { margin-top: 9px; }
 .narr__body code, .lesson code { background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: 5px; padding: 0 5px; font-size: .92em; }
 .changed { margin-top: 14px; }
-.changed ul li { display: flex; gap: 8px; font-size: 12px; margin-top: 5px; }
+.changed ul li { display: flex; gap: 8px; font-size: 13.5px; margin-top: 5px; }
 .changed i { font-style: normal; font-weight: 800; color: var(--good); width: 12px; flex: none; }
-.narr__nav { display: flex; gap: 8px; margin-top: 16px; }
+.narr__nav { display: flex; gap: 8px; margin-top: 12px; }
 .narr__nav .btn-pop { flex: none; }
 .narr__nav .nxt { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .keys { margin-top: 8px; font-size: 10.5px; color: var(--muted); text-align: center; }

@@ -87,16 +87,17 @@ export function LessonPage({ lesson, asideEl, prev, next, go, position }: {
               <button className="btn-pop btn-pop--alt" onClick={() => setPlaying((p) => !p)} title="Pause (Space)">{playing ? '❚❚ Pause' : '▶ Play'}</button>
             </div>
           </div>
-          <StageView lesson={lesson} step={step} playing={playing} replayKey={replayKey} title={cur.title} />
+          <div className="stage-main">
+            <StageView lesson={lesson} step={step} playing={playing} replayKey={replayKey} title={cur.title} />
+            <div className="narr-inline">
+              {renderStepCard()}
+            </div>
+          </div>
           {lesson.legend && (
             <div className="stage-legend">
               {lesson.legend.map((l) => <span key={l.label}><i style={{ background: l.color }} />{l.label}</span>)}
             </div>
           )}
-        </div>
-
-        <div className="narr-inline">
-          {renderStepCard()}
         </div>
 
         <div className="track-card">
@@ -224,3 +225,4 @@ const StageView = memo(function StageView({ lesson, step, playing, replayKey, ti
     </svg>
   )
 })
+
