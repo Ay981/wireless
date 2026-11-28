@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  // No PostCSS in this project: an inline (empty) config stops Vite from picking up a postcss.config.js in a parent folder.
+  css: { postcss: {} },
   plugins: [
     react(),
     VitePWA({
@@ -10,9 +12,9 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,webmanifest}'], navigateFallback: '/index.html', maximumFileSizeToCacheInBytes: 4 * 1024 * 1024 },
       manifest: {
-        name: 'Wireless: Chapter 1, interactive',
+        name: 'Wireless: Chapters 1–3, interactive',
         short_name: 'Wireless',
-        description: 'Chapter 1 of Wireless Communication and Mobile Computing, taught from zero. Works offline.',
+        description: 'Chapters 1–3 of Wireless Communication and Mobile Computing, taught from zero, with a mock mid exam. Works offline.',
         theme_color: '#f4ebe0',
         background_color: '#f4ebe0',
         display: 'standalone',

@@ -153,7 +153,7 @@ export function LessonPage({ lesson, asideEl, prev, next, go, position }: {
               <button className="btn-pop nxt" onClick={() => goStep(step + 1)}>Next: {lesson.steps[step + 1].title} →</button>
             ) : next ? (
               <button className="btn-pop nxt" onClick={() => go(next.id)}>Next lesson →</button>
-            ) : <span className="chip">End of chapter 🎉</span>}
+            ) : <span className="chip">End of the course 🎉</span>}
           </div>
           <div className="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd> pause</div>
         </div>
