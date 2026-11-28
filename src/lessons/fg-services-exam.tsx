@@ -318,7 +318,7 @@ const drill: LessonDef = {
    G3  Wrap-up and final quiz
    ========================================================================= */
 const wrap: LessonDef = {
-  id: 'wrap-up', module: 'Exam lab', title: 'Chapter 1 wrap-up, final quiz and what to do next', minutes: 20, level: 'Exam',
+  id: 'wrap-up', module: 'Exam lab', title: 'Lecture 1 wrap-up, final quiz and what to do next', minutes: 20, level: 'Exam',
   lede: 'A mixed quiz over the whole chapter, the “rebuild from memory” checklist from the lecturer, and the plan for the next lecture and lab.',
   chips: [{ label: 'Topics', icon: 'book' }, { label: 'Quiz', icon: 'check' }, { label: 'Next', icon: 'play' }],
   legend: [{ color: '#2f8a43', label: 'done' }],
