@@ -293,7 +293,7 @@ svg text { font-family: var(--font); fill: var(--ink); }
 .track em { display: block; font-style: normal; margin-top: 5px; font-size: 10px; color: var(--muted); line-height: 1.2; overflow: hidden; }
 .track li.cur em { color: var(--ink); font-weight: 800; }
 
-.narr-inline { display: none; margin-top: 14px; }
+.narr-inline { display: block; margin-top: 14px; }
 .narr-wrap > .card { margin-top: 0; }
 .narr-wrap > .card + .card { margin-top: 14px; }
 .narr { display: flex; flex-direction: column; background: var(--card); }
@@ -321,7 +321,7 @@ kbd { font-family: var(--font); border: 1px solid var(--line-strong); background
 .learn li.on .cb { background: var(--green-3); }
 .learn .eyebrow-s { margin-bottom: 6px; }
 .aside { padding-top: 18px; }
-@media (max-width: 1180px) { .narr-inline { display: block; } .aside .narr-wrap { display: block; } }
+@media (max-width: 1180px) { .aside .narr-wrap { display: block; } }
 @media (max-width: 800px) { .track em { display: none; } .stage-svg { min-height: 200px; } }
 
 /* ---------- polish pass 1 ---------- */

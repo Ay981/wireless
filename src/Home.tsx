@@ -54,7 +54,7 @@ export function Home({ go }: { go: (id: string) => void }) {
         <div className="step__head"><span className="step__no">2</span><h2 className="step__label">How each lesson works</h2></div>
         <div className="tgrid">
           <div className="tile tile--o"><h4>① Watch the scene</h4><p>A big animated scene plays. Use <kbd>→</kbd> / <kbd>←</kbd> to step, <kbd>R</kbd> to replay, <kbd>Space</kbd> to pause.</p></div>
-          <div className="tile tile--b"><h4>② Read the step</h4><p>The panel on the right explains each step in plain words and lists what changed.</p></div>
+          <div className="tile tile--b"><h4>② Read the step</h4><p>The card under the scene explains each step in plain words and lists what changed.</p></div>
           <div className="tile tile--v"><h4>③ Read the notes</h4><p>Textbook-style notes under every scene, written from Schiller, Kamal and Rappaport.</p></div>
           <div className="tile tile--g"><h4>④ Prove it</h4><p>Labs, worked examples and exercises with hints and full solutions. Wrong answers explain why.</p></div>
         </div>

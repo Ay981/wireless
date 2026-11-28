@@ -95,6 +95,10 @@ export function LessonPage({ lesson, asideEl, prev, next, go, position }: {
           )}
         </div>
 
+        <div className="narr-inline">
+          {renderStepCard()}
+        </div>
+
         <div className="track-card">
           <div className="track-head"><span>In this lesson</span><span>Step {step + 1} of {N}</span></div>
           <ol className="track" style={{ ['--n' as string]: N }}>
@@ -105,11 +109,6 @@ export function LessonPage({ lesson, asideEl, prev, next, go, position }: {
               </li>
             ))}
           </ol>
-        </div>
-
-        {/* narrative: inline on narrow screens, portalled to the right panel on wide ones */}
-        <div className="narr-inline">
-          {renderNarrative()}
         </div>
 
         {Notes && (
@@ -126,14 +125,12 @@ export function LessonPage({ lesson, asideEl, prev, next, go, position }: {
           {next ? <button className="btn-pop" onClick={() => go(next.id)}>Next lesson: {next.title} →</button> : <span />}
         </div>
       </article>
-      {asideEl && createPortal(renderNarrative(), asideEl)}
+      {asideEl && createPortal(renderSideCards(), asideEl)}
     </LessonCtx.Provider>
   )
 
-  function renderNarrative() {
-    const learnDone = (i: number) => maxStep >= Math.ceil(((i + 1) * N) / lesson.learn.length) - 1
+  function renderStepCard() {
     return (
-      <div className="narr-wrap">
         <div className="narr card" key={step}>
           <div className="narr__top">
             <span className="eyebrow-s">Step {step + 1} / {N}</span>
@@ -157,7 +154,13 @@ export function LessonPage({ lesson, asideEl, prev, next, go, position }: {
           </div>
           <div className="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd> pause</div>
         </div>
+    )
+  }
 
+  function renderSideCards() {
+    const learnDone = (i: number) => maxStep >= Math.ceil(((i + 1) * N) / lesson.learn.length) - 1
+    return (
+      <div className="narr-wrap">
         <div className="card learn">
           <div className="eyebrow-s">You'll learn</div>
           <ul>
