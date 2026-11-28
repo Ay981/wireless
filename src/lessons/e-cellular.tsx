@@ -383,7 +383,7 @@ const cellular: LessonDef = {
   ],
   scene: ({ step, t }) => {
     const N = step === 3 ? [3, 4, 7, 12][Math.floor(t / 2) % 4] : 7
-    const R = 20
+    const R = 17
     const [i, j] = CLUSTER[N]
     const walk = (Math.sin(t * 0.6) + 1) / 2
     return (
@@ -413,7 +413,7 @@ const cellular: LessonDef = {
           </g>
         ) : (
           <g>
-            <HexMap N={N} R={R} rad={5} hi={step >= 2} t={t} />
+            <HexMap N={N} R={R} rad={4} hi={step >= 2} t={t} />
             <Pill x={0} y={-135} text={`N = ${N}  →  D/R = √(3×${N}) = ${fmt(Math.sqrt(3 * N), 2)}`} mono size={11} tone="violet" />
             {step >= 2 && step !== 3 && <Pill x={0} y={135} text="orange dots = cells reusing the same frequencies" size={10} tone="warn" />}
           </g>
