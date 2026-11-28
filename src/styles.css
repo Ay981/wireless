@@ -17,7 +17,7 @@
   --font: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --hl: #b2d491cc;
   --wave-a: #2f86ce; --wave-b: #d0683a; --wave-c: #2f8a43; --wave-d: #7c63d0;
-  color-scheme: light;
+  color-scheme: light only;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;

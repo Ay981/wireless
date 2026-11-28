@@ -23,7 +23,6 @@ const Folder = ({ tone }: { tone: string }) => (
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parse(location.hash))
-  const [theme, setTheme] = useState<string>(() => { try { return localStorage.getItem('w-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch { return 'light' } })
   const [openMod, setOpenMod] = useState<Record<string, boolean>>({})
   const [search, setSearch] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
@@ -32,7 +31,7 @@ export default function App() {
   const mainRef = useRef<HTMLDivElement>(null)
   const prog = useProgress()
 
-  useEffect(() => { document.documentElement.setAttribute('data-theme', theme); try { localStorage.setItem('w-theme', theme) } catch { /* ignore */ } }, [theme])
+  useEffect(() => { document.documentElement.setAttribute('data-theme', 'light') }, [])
   useEffect(() => { const f = () => { setRoute(parse(location.hash)); setNavOpen(false); setAsideOpen(false) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => { mainRef.current?.scrollTo({ top: 0 }) }, [route])
   useEffect(() => {
@@ -71,7 +70,6 @@ export default function App() {
         </nav>
         <div className="topbar__spacer" />
         <button className="search" onClick={() => setSearch(true)} aria-label="Search lessons"><span>⌕</span><span className="l">Search lessons &amp; concepts…</span><kbd>Ctrl K</kbd></button>
-        <button className="icon-btn" aria-label="Toggle theme" onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}>{theme === 'dark' ? '☀' : '☾'}</button>
         {lesson && <button className="icon-btn only-narrow" aria-label="Lesson notes" onClick={() => setAsideOpen((o) => !o)}>ℹ</button>}
       </header>
 
